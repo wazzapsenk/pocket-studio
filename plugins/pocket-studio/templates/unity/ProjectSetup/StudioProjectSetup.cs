@@ -35,6 +35,7 @@ namespace Studio.ProjectSetup
         private const string InstallLater = "StudioSetup.InstallLater";
         private const string InstallRequestDone = "StudioSetup.InstallRequestDone";
         private const string InstallExpected = "StudioSetup.InstallExpected";
+        private const string InstallCurrent = "StudioSetup.InstallCurrent";
         private const string SettingsPending = "StudioSetup.SettingsPending";
         private const string SettingsDeadline = "StudioSetup.SettingsDeadline";
         private const string SettingsNotes = "StudioSetup.SettingsNotes";
@@ -72,8 +73,10 @@ namespace Studio.ProjectSetup
         {
             if (SessionState.GetBool(SettingsPending, false)) Arm(WaitForSettings);
             if (!SessionState.GetBool(InstallPending, false)) return;
-            SessionState.SetBool(InstallRequestDone, true); // a reload during an install means it resolved
-            Arm(WaitForInstallSettled);
+            // A reload can land while the request is still resolving (e.g. a git clone) and the request object is lost
+            // with it: re-issue the same request. It is idempotent and returns quickly once the packages are in.
+            var ids = SessionState.GetString(InstallCurrent, "").Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            EditorApplication.delayCall += () => StartInstall(ids);
         }
 
         private const double QuietSeconds = 5; // no compile/import for this long counts as settled
@@ -109,6 +112,7 @@ namespace Studio.ProjectSetup
 
         private static void StartInstall(string[] ids)
         {
+            SessionState.SetString(InstallCurrent, string.Join("\n", ids));
             var request = Client.AddAndRemove(ids, null);
             SessionState.SetBool(InstallRequestDone, false);
             SessionState.SetBool(InstallPending, true);
@@ -185,6 +189,7 @@ namespace Studio.ProjectSetup
             PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64, new[] { GraphicsDeviceType.Direct3D11 });
             if (plan.Mobile) PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             EditorSettings.enterPlayModeOptionsEnabled = true;
+            ConnectMcp(unavailable);
 
             var expectTmp = false;
             if (!AssetDatabase.IsValidFolder(TmpFolder))
@@ -203,6 +208,16 @@ namespace Studio.ProjectSetup
             AssetDatabase.importPackageFailed += OnSettingsImportFailed; // lost on a reload; the deadline covers that
             Arm(WaitForSettings);
         });
+
+        // `studio new-project` registers MCP for Unity over stdio, but the package listens on HTTP until told otherwise,
+        // so on a new computer Claude would never reach the Editor. A choice the user already made is left alone.
+        private static void ConnectMcp(List<string> unavailable)
+        {
+            const string useHttp = "MCPForUnity.UseHttpTransport";
+            if (!EditorPrefs.HasKey(useHttp)) EditorPrefs.SetBool(useHttp, false);
+            else if (EditorPrefs.GetBool(useHttp))
+                unavailable.Add("MCP for Unity is set to HTTP on this computer: in Window > MCP for Unity choose Stdio, or register the HTTP server with Claude Code");
+        }
 
         private static void OnSettingsImportFailed(string package, string error)
         {

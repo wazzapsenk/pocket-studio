@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- **Unity connection on a new computer**: a new project now switches MCP for Unity to the mode Claude Code is registered with. Before, the Editor could stay unreachable.
+- **New project**: the package step no longer gives up when Unity reloads while a package is still downloading.
+
 ## 0.2.0
 
 - **Hooks run only in game projects.** The safety questions and the session note now stay silent in every other folder.
