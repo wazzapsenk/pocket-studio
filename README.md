@@ -34,7 +34,7 @@ You need [Claude Code](https://claude.com/claude-code), Python 3 and git. In Cla
 Or from a terminal, with [uv](https://docs.astral.sh/uv/):
 
 ```
-uvx --from git+https://github.com/wazzapsenk/pocket-studio pocket-studio install
+uvx pocket-studio install
 ```
 
 Restart Claude Code and just talk:
