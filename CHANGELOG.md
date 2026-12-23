@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.2.0
+
+- **Hooks run only in game projects.** The safety questions and the session note now stay silent in every other folder.
+- **More protection**: asks before deleting `Assets`, `ProjectSettings`, `Packages`, `Docs` or `.git`, and before `git reset --hard`, `git clean -f` and `git checkout -- .`.
+- **Hooks start with `python3`** where there is no `python` command.
+- **Focused on games**: removed the web-designer, web-engineer, devops-engineer, seo-specialist and content-strategist roles, the `seo` and `website` pipelines and the web rules. 28 roles and 8 pipelines remain.
+- `studio home` prints the data folder, so concepts are saved there and not in whatever folder is open.
+- A new project's test scene has a floor, and no longer reports a missing environment pack you never chose.
+- Real example: [Light Shy](examples/light-shy), from two messages to a design.
+- New guides: [optional tools](docs/OPTIONAL_TOOLS.md) and [usage and cost](docs/USAGE_AND_COST.md).
+
+## 0.1.0
+
+First public release.

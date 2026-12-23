@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """SessionStart hook: a short routing note so game requests reach the studio producer.
 
+Only in a game project or an empty folder; other projects get nothing.
 Prints {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": NOTE}}.
 Any error: no output, exit 0 (a note must never block a session).
 """
 import json
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scope import in_game_project, is_empty  # noqa: E402
 
 NOTE = """\
 Pocket Studio plugin is installed. The user may not code and may be working alone on their own PC.
@@ -18,6 +23,9 @@ For anything else (ordinary coding, other projects, general questions): ignore t
 
 def main() -> int:
     try:
+        cwd = json.load(sys.stdin).get("cwd", "")
+        if not (in_game_project(cwd) or is_empty(cwd)):
+            return 0
         out = {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": NOTE}}
         print(json.dumps(out, ensure_ascii=True))
     except Exception:

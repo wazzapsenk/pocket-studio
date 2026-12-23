@@ -32,12 +32,8 @@
 | Player replies (drafts), feedback triage, sentiment | community-manager | |
 | Competitors, market, teardowns | market-analyst | |
 | The studio's own analytics, experiments | growth-analyst | |
-| Site design, UX, design systems, prototypes | web-designer | |
-| Site/web-app implementation, a11y, CWV, SEO plumbing | web-engineer | |
-| Deploys, hosting, DNS, CI/CD, backups, security advisories | devops-engineer | |
-| Technical SEO audits and validation | seo-specialist | |
-| Site IA, intent research, long-form copy, editorial calendar | content-strategist | |
-| CLIs, automation, Unity packages, MCP servers, plugins/skills | tools-engineer | |
+| CLIs, automation, Unity packages, MCP servers, plugins/skills, CI for game builds | tools-engineer | |
+| Press kit, devlog posts and other long-form text about the game | steam-marketing-manager | |
 | Evaluating external tools/repos, technical research | tech-scout | |
 | Plan docs, briefs, sequencing, commits, Notion sync (if the project uses it) | producer (main session) | |
 

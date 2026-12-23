@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and show-and-tell
+    url: https://github.com/wazzapsenk/pocket-studio/discussions
+    about: Ask how to do something, or show what you made

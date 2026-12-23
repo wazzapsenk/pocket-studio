@@ -1,7 +1,7 @@
 # Pocket Studio
 
 A whole game studio inside Claude Code. Write your game idea in one sentence. A producer turns it into a plan, hands each piece to the right specialist
-out of 33, checks the evidence, and shows you where the game stands.
+out of 28, checks the evidence, and shows you where the game stands.
 
 ## Use it
 
@@ -11,9 +11,10 @@ my economy table".
 ## What it adds
 
 - **5 skills**: the producer, the shared studio rules, a new Unity project flow, a visual asset flow and an optional sprite flow.
-- **33 agents** for direction, Unity, art, sound, QA, release, video, marketing, web and tools.
-- **2 hooks**, both local Python scripts. One asks before a push, a Steam release, a live social post or a paid generation, and stops the specialists from writing
-  git history. The other adds a short note at session start so game requests reach the producer.
+- **28 agents** for direction, Unity, art, sound, QA, release, video, marketing and tools.
+- **2 hooks**, both local Python scripts. In game projects, one asks before a push, a Steam release, a live social post, a paid generation or a
+  command that would wipe the project, and stops the specialists from writing git history. The other adds a short note at session start so game requests reach
+  the producer. Both stay silent in other folders.
 - **1 MCP server**: OpenGame's [Game UI Database](https://opengame.io/gui), a free remote service. It receives the search words when a role looks for UI
   references. Its screens are AI-made concepts inspired by released games.
 - **A `studio` command** (Python 3, standard library only) that the agents run for jobs, the status board and project setup.

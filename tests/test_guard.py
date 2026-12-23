@@ -88,6 +88,29 @@ class GuardTest(unittest.TestCase):
     def test_clean_commit_passes(self):
         self.assertIsNone(bash('git commit -m "fix(security): stop serving legacy files"'))
 
+    def test_only_game_projects_and_studio_roles_are_guarded(self):
+        push = {"tool_name": "Bash", "tool_input": {"command": "git push"}}
+        with tempfile.TemporaryDirectory() as d:
+            web, game = Path(d) / "a" / "web", Path(d) / "b" / "game"
+            (web / "src").mkdir(parents=True)
+            (game / "Unity" / "ProjectSettings").mkdir(parents=True)
+            (game / "Unity" / "ProjectSettings" / "ProjectVersion.txt").write_text("x")
+            (game / "Unity" / "Assets").mkdir()
+            self.assertIsNone(guard.decide({**push, "cwd": str(web)}))
+            for cwd in (game, game / "Unity", game / "Unity" / "Assets", Path(d) / "gone"):  # unknown folder: still ask
+                self.assertEqual(guard.decide({**push, "cwd": str(cwd)})[0], "ask", cwd)
+            self.assertEqual(guard.decide({**push, "cwd": str(web), "agent_type": "pocket-studio:qa-tester"})[0], "deny")
+
+    def test_wiping_work_asks(self):
+        for cmd in ("rm -rf Assets", "rm -fr ./Assets/", "cd x && rm -r ProjectSettings", "rm -rf .", "rm -rf *", "rm -rf .git",
+                    'rm -rf "D:/games/My Game/Assets"', "git reset --hard HEAD~1", "git clean -fd", "git checkout -- .", "git restore ."):
+            self.assertEqual((bash(cmd) or [None])[0], "ask", cmd)
+        for cmd in ("Remove-Item -Recurse -Force Assets", "Remove-Item .\\Packages -Recurse", "rmdir /s /q ProjectSettings"):
+            self.assertEqual((ps(cmd) or [None])[0], "ask", cmd)
+        for cmd in ("rm -rf Library Temp", "rm -rf Assets/_Game/Old", "rm Assets/a.png", "rm -rf /tmp/build", "git checkout main",
+                    "git restore a.cs", "git reset HEAD a.cs", "git clean -n", "grep -r Assets ."):
+            self.assertIsNone(bash(cmd), cmd)
+
     def test_command_position_only(self):
         self.assertIsNone(bash("echo 'git push origin main' > notes.txt"))
         self.assertIsNone(bash('grep -n "git commit" README.md'))

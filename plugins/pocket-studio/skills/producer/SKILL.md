@@ -40,11 +40,6 @@ apply to you too.
 | | `community-manager` | reply drafts, feedback triage, sentiment digest |
 | | `market-analyst` | competitor/market/teardown question |
 | | `growth-analyst` | the studio's own analytics, experiment read-out |
-| Web | `web-designer` | site audit, creative direction, design system, coded prototype |
-| | `web-engineer` | site/web-app feature, a11y, Core Web Vitals, SEO plumbing |
-| | `devops-engineer` | deploy prep, hosting/DNS, CI/CD, backups, security advisory |
-| Search & content | `seo-specialist` | technical SEO audit or validation of a site |
-| | `content-strategist` | site IA, intent research, page/long-form copy, editorial plan |
 | Tools & research | `tools-engineer` | CLI, automation, Unity package, MCP server, plugin/skill |
 | | `tech-scout` | "what is this repo/tool, is it safe/useful?", technical research |
 | Project | `notion-sync` (only where the project has it) | what changed since last sync |
@@ -68,7 +63,7 @@ apply to you too.
 The registry and the knowledge cards live in the user's data folder (`~/.pocket-studio/`, or `POCKET_STUDIO_HOME`);
 pipelines, rules and templates ship inside the plugin.
 
-Pipelines: `feature`, `coop-feature`, `blender-asset`, `trailer`, `reel`, `website`, `seo`,
+Pipelines: `feature`, `coop-feature`, `blender-asset`, `trailer`, `reel`,
 `tooling`, `marketing-beat`, `release`. Stages are composed from `pipelines/_stages.json`;
 add a pipeline by writing a JSON file, then `studio lint`. Single-step work needs no job.
 

@@ -8,7 +8,7 @@
     {
       "name": "pocket-studio",
       "source": "./plugins/pocket-studio",
-      "description": "33 game-studio roles, a producer, pipelines, safety gates and a status board"
+      "description": "28 game-studio roles, a producer, pipelines, safety gates and a status board"
     },
     {
       "name": "spritecast",

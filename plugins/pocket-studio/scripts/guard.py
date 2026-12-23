@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """PreToolUse guard for the studio's safety gates (protocol §4).
 
-Reads the hook JSON on stdin and prints a permission decision:
+Reads the hook JSON on stdin and prints a permission decision. It works only in game projects (scope.py) and for the
+studio's own subagents; in any other folder it stays silent:
 - deny: git history writes from pocket-studio subagents (only the producer commits)
-- ask:  irreversible or paid actions (push, Steam set-live/apply, live scheduling, paid generation).
+- ask:  irreversible or paid actions (push, Steam set-live/apply, live scheduling, paid generation) and commands
+        that wipe work (recursive delete of project folders, git reset --hard, git clean -f, git checkout -- .)
         The design is "ask, never block": in modes that don't show prompts (auto/bypass) the ask
         passes through, and the protocol makes roles ask the owner in chat first.
 Anything else: no output (normal permission flow).
@@ -15,6 +17,10 @@ import re
 import sys
 import time
 from pathlib import Path
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scope import in_game_project  # noqa: E402
 
 
 def at_command(body: str) -> str:
@@ -30,7 +36,23 @@ ASK_BASH = [
     (at_command(r"gh\s+release\s+create\b"), "creates a public GitHub release"),
     (at_command(r"gh\s+pr\s+merge\b"), "merges a pull request"),
     (at_command(r"(?:npm\s+publish|twine\s+upload|uv\s+publish|dotnet\s+nuget\s+push)\b"), "publishes a package"),
+    (at_command(r"git\s+(?:reset\s+(?:\S+\s+)*--hard|clean\s+(?:\S+\s+)*-[a-zA-Z]*f|checkout\s+(?:--\s+)?\.(?:\s|$)|restore\s+(?:--\s+)?\.(?:\s|$))"),
+     "throws away uncommitted work"),
 ]
+# Recursive deletes of what a game can't be rebuilt from. Library, Temp, Logs and Builds are safe to delete.
+PRECIOUS = re.compile(r"(?:^|[\\/])(?:Assets|ProjectSettings|Packages|Docs|\.git|\.studio)[\\/]?\*?$|^(?:\.{1,2}|\*|~|/|[A-Za-z]:)[\\/]?\*?$", re.I)
+DELETE = re.compile(at_command(r"(rm|rmdir|rd|del|erase|ri|remove-item)\b([^;&|\n]*)"), re.I)
+RECURSIVE = re.compile(r"(?:^|\s)(?:-[a-z]*r[a-z]*|--recursive|/s)(?=\s|$)", re.I)
+
+
+def wipes_project(cmd: str) -> bool:
+    for m in DELETE.finditer(cmd):
+        args = m.group(2)
+        if RECURSIVE.search(args) and any(PRECIOUS.search(a.strip("\"',")) for a in re.findall(r"\"[^\"]*\"|'[^']*'|[^\s,]+", args)):
+            return True
+    return False
+
+
 DENY_BASH_SUBAGENT = (at_command(r"git\s+(?:commit|push|reset\s+--hard|rebase|merge|checkout\s+-B|branch\s+-D|tag)\b")
                       # best-effort: a determined subagent can bypass this regex; the protocol rule (only the main session records approvals, after the owner's yes) is the real control.
                       # only the main session records the owner's yes: `studio[.cmd] batch approve|clear`, `python .../studio.py batch ...`
@@ -161,10 +183,14 @@ def decide(event: dict):
     tool = event.get("tool_name", "")
     data = event.get("tool_input") or {}
     agent = event.get("agent_type") or ""
+    if not agent.startswith("pocket-studio:") and "cwd" in event and not in_game_project(event["cwd"]):
+        return None
     if tool in ("Bash", "PowerShell"):
         cmd = data.get("command", "")
         if agent.startswith("pocket-studio:") and re.search(DENY_BASH_SUBAGENT, cmd):
             return "deny", f"{agent} may not write git history or record batch approvals; only the producer/main session does (studio protocol §4)."
+        if wipes_project(cmd):
+            return "ask", "Studio gate: deletes a project folder with everything in it. Needs the owner's explicit yes."
         for pattern, why in ASK_BASH:
             if re.search(pattern, cmd):
                 return "ask", f"Studio gate: {why}. Needs the owner's explicit yes."

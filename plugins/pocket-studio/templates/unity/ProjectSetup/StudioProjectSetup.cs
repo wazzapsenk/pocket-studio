@@ -364,8 +364,11 @@ namespace Studio.ProjectSetup
                                         .OrderBy(p => p, StringComparer.Ordinal)
                                         .Select(AssetDatabase.LoadAssetAtPath<GameObject>)
                                         .Where(p => p != null).Take(20).ToList();
-                if (prefabs.Count == 0) unavailable.Add("environment pack scene or prefabs (TestLevel has no pack content)");
-                PlaceOnGrid(prefabs);
+                if (prefabs.Count > 0) PlaceOnGrid(prefabs);
+                else if (plan.answers.dimension != "2d")
+                    GameObject.CreatePrimitive(PrimitiveType.Plane).transform.localScale = Vector3.one * 5f; // 50 m of floor
+                if (prefabs.Count == 0 && plan.answers.environment is { Length: > 0 })
+                    unavailable.Add("environment pack scene or prefabs (TestLevel has no pack content)");
             }
 
             var camera = Camera.main != null ? Camera.main : Object.FindAnyObjectByType<Camera>();

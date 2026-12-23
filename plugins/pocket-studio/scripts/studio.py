@@ -706,10 +706,9 @@ def cmd_rules_install(args) -> int:
             info = detect(project)
             tool_kinds = {"python-mcp", "node-mcp", "claude-plugin", "upm-package", "dotnet"}
             kinds = (["unity"] if "unity" in info["kinds"] else []) + \
-                    (["web"] if any(k.startswith("web/") for k in info["kinds"]) else []) + \
                     (["tools"] if tool_kinds & set(info["kinds"]) else [])
     if not kinds:
-        print("nothing to install (no unity/web project detected; pass --kinds)")
+        print("nothing to install (no Unity or tools project detected; pass --kinds)")
         return 1
     for kind in kinds:
         for src in sorted((RULES / kind).glob("*.md")):
@@ -912,6 +911,14 @@ def cmd_np_run(args) -> int:
     return 0
 
 
+def cmd_home(args) -> int:
+    """Print the user's data folder, creating its layout, so roles never have to work the path out."""
+    for sub in ("registry", "knowledge/projects", "knowledge/brands", "knowledge/concepts", "knowledge/market"):
+        (DATA_ROOT / sub).mkdir(parents=True, exist_ok=True)
+    print(DATA_ROOT.resolve())
+    return 0
+
+
 def cmd_setup(args) -> int:
     _np()  # puts this folder on sys.path
     import studiosetup
@@ -1105,7 +1112,7 @@ def main(argv=None) -> int:
     rsub = p.add_subparsers(dest="rcmd", required=True)
     p = rsub.add_parser("install")
     p.add_argument("project", nargs="?")
-    p.add_argument("--kinds", nargs="*", choices=["unity", "web", "tools", "common"])
+    p.add_argument("--kinds", nargs="*", choices=["unity", "tools", "common"])
     p.add_argument("--user", action="store_true", help="install common rules into ~/.claude/rules/pocket-studio")
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(fn=cmd_rules_install)
@@ -1138,6 +1145,9 @@ def main(argv=None) -> int:
         if name == "run":
             p.add_argument("--skip", default="", help="comma list of steps to skip")
         p.set_defaults(fn=fn)
+
+    p = sub.add_parser("home", help="print the studio data folder (project cards, concepts, settings), creating it if needed")
+    p.set_defaults(fn=cmd_home)
 
     p = sub.add_parser("setup", help="check and fix first-run prerequisites (checklist)")
     p.add_argument("--check", action="store_true", help="only check: fast, never installs or prompts")

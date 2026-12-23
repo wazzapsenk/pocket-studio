@@ -6,7 +6,7 @@ Quoted messages are examples: say them in the user's own language.
 - **Game idea / concept** ("I have a game idea", "concept"): first check for an existing project
   (`Docs/STATUS.md`): if there is one and the idea is that project's game (compare with its `DESIGN.md` / STATUS
   title), follow the Guided path below instead; if it is not, it is a new concept: run this flow (concepts live in
-  the studio data folder, `~/.pocket-studio/knowledge/concepts/`), and if unsure ask once in plain words. Otherwise
+  the studio data folder, `knowledge/concepts/` under the path `studio home` prints), and if unsure ask once in plain words. Otherwise
   game-designer concept round 1 (writes `knowledge/concepts/<idea-slug>/DIRECTIONS.md`) → show the directions to the
   user in plain words (short pitch each, the recommendation, then the one question "Which one shall we go with? I
   suggest <X>; a mix works too") → relay the pick, including a mix ("the hook of A, the loop of B") →

@@ -1,6 +1,6 @@
 ---
 name: studio-protocol
-description: Shared working rules for every Pocket Studio role (33 role agents plus the producer) - project knowledge lookup, tool and MCP catalog (which tool for which job), ownership map, safety gates, visual-asset rule, Unity access, evidence, status labels, briefs and the report format. Load it first whenever you act as a studio role or hand work to one.
+description: Shared working rules for every Pocket Studio role (28 role agents plus the producer) - project knowledge lookup, tool and MCP catalog (which tool for which job), ownership map, safety gates, visual-asset rule, Unity access, evidence, status labels, briefs and the report format. Load it first whenever you act as a studio role or hand work to one.
 ---
 
 # Pocket Studio protocol
@@ -13,7 +13,7 @@ are rules, not suggestions: "must" means you do it or report why you could not.
 ## 1. Start of every task
 
 1. Read the project's `CLAUDE.md`, then the brief or request.
-2. **Project knowledge** (the user's studio data folder `~/.pocket-studio/`, or `POCKET_STUDIO_HOME`
+2. **Project knowledge** (the user's studio data folder; `studio home` prints its path. Default `~/.pocket-studio/`, or `POCKET_STUDIO_HOME`
    when it is set; `S` below):
    find the project in `S/registry/projects.json` (detected stack, Unity version, product,
    brand, status, paths) and read its `card` and `brand_card` (`S/knowledge/...`). Cards

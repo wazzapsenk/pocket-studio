@@ -69,7 +69,7 @@ class PipelineTest(unittest.TestCase):
                 self.assertIn(st["role"], agents, f"{p.name}:{st['id']}")
 
     def test_visual_pipelines_have_a_fresh_critique_before_what_follows(self):
-        for name, after in (("blender-asset", "import"), ("website", "qa"), ("reel", "post")):
+        for name, after in (("blender-asset", "import"), ("reel", "post")):
             stages = {s["id"]: s for s in studio.load_pipeline(name)["stages"]}
             self.assertIn("critique", stages[after]["needs"], name)
             maker = stages["critique"]["needs"][0]
@@ -130,12 +130,12 @@ class JobLifecycleTest(unittest.TestCase):
         self.assertEqual([s["id"] for s in studio.ready_steps(job)], ["arch"])
 
     def test_approve_pending_gate_completes_it(self):
-        run("job", "new", str(self.project), "seo", "gate check", "--only", "plan-ok", "fix")
+        run("job", "new", str(self.project), "feature", "gate check", "--only", "spec-ok", "arch")
         jid, _ = self.job()
-        run("job", "approve", str(self.project), jid, "plan-ok")
+        run("job", "approve", str(self.project), jid, "spec-ok")
         _, job = self.job()
         self.assertEqual(job["steps"][0]["status"], "done")
-        self.assertEqual([s["id"] for s in studio.ready_steps(job)], ["fix"])
+        self.assertEqual([s["id"] for s in studio.ready_steps(job)], ["arch"])
 
     def test_only_and_role_override(self):
         run("job", "new", str(self.project), "blender-asset", "hero rig", "--only", "model", "qa",
@@ -309,6 +309,14 @@ class NewProjectCliTest(unittest.TestCase):
             code, out = run("new-project", "run", "--answers", str(f), "--parent", d, "--skip", "bogus")
         self.assertEqual(code, 1)
         self.assertIn("bogus", out)
+
+
+class HomeTest(unittest.TestCase):
+    def test_home_creates_the_layout_and_prints_the_path(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(studio, "DATA_ROOT", Path(d) / "new"):
+            code, out = run("home")
+            self.assertEqual((code, Path(out.strip())), (0, (Path(d) / "new").resolve()))
+            self.assertTrue((Path(d) / "new/knowledge/concepts").is_dir())
 
 
 class RememberedAnswersTest(unittest.TestCase):

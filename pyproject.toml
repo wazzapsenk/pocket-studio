@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "pocket-studio"
 dynamic = ["version"]
-description = "A whole game studio inside Claude Code: 33 specialist roles, a producer, evidence checks and a status board for Unity games"
+description = "A whole game studio inside Claude Code: 28 specialist roles, a producer, evidence checks and a status board for Unity games"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

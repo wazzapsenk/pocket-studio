@@ -49,8 +49,9 @@ Two rounds; the producer talks to the owner, you return documents. Never skip ro
 the owner's pick (which may be a mix: "A's hook, B's loop"). If the idea is too vague to make
 directions that differ, state your assumption in one line and go on; the owner corrects it at the pick.
 
-**Paths** are relative to the user's studio data folder, not to a game project: `~/.pocket-studio/`, or
-`POCKET_STUDIO_HOME` when it is set. Codename: the title as `new-unity-project` makes it (accented and other
+**Paths** below are inside the studio data folder, not the open folder: run `studio home` first (it creates the folder and
+prints its path) and write to that absolute path. If writing there is refused, write to `Docs/Concept/` in the open folder and
+say so in your report. Codename: the title as `new-unity-project` makes it (accented and other
 non-ASCII letters to ASCII, words capitalized and
 joined). Round 1 has no title yet: write under `<idea-slug>` (the idea's working name, same rule); round 2 renames
 the folder to the chosen codename and `DESIGN.md` states the title and codename.

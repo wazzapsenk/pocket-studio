@@ -1,7 +1,7 @@
 # Pocket Studio
 
 **A whole game studio inside Claude Code.** Write your game idea in one sentence. A producer turns it into a plan, hands each piece to the right
-specialist out of 33, checks the evidence, and shows you where the game stands.
+specialist out of 28, checks the evidence, and shows you where the game stands.
 
 | | |
 |:--:|:--:|
@@ -51,13 +51,14 @@ your idea ─► producer ─► brief ─► specialist ─► report + evidenc
 ```
 
 - **Producer**: splits requests into briefs, picks the role, reviews every report against its acceptance list.
-- **33 roles**: each is a Claude Code subagent with its own craft rules, tools and limits.
+- **28 roles**: each is a Claude Code subagent with its own craft rules, tools and limits.
 - **Evidence, not claims**: "done" needs a screenshot, video, test run or log. Reports separate `VERIFIED` from `INFERRED`.
 - **Fresh critique**: work people will look at is reviewed by a role that did not make it.
-- **Safety hook**: asks before a push, a Steam release, a live social post or a paid generation, and stops specialists from writing git history.
-  In Claude Code's auto and bypass modes the "ask" gates pass silently; only the hard blocks still apply.
+- **Safety hook**: in your game projects it asks before a push, a Steam release, a live social post, a paid generation or a command that would wipe the project, and it
+  stops specialists from writing git history. Other folders are left alone. It is a seat belt, not a sandbox: it reads commands, so an unusual one can slip past, and in
+  Claude Code's auto and bypass modes the questions pass silently.
 - **Status board**: `Docs/STATUS.md` becomes a one-page HTML board with progress and previews.
-- **Resumable jobs**: ten pipelines (feature, co-op feature, Blender asset, trailer, reel, release, marketing beat, SEO, website, tooling) survive a closed session.
+- **Resumable jobs**: eight pipelines (feature, co-op feature, Blender asset, trailer, reel, release, marketing beat, tooling) survive a closed session.
 
 ### Roles
 
@@ -69,7 +70,6 @@ your idea ─► producer ─► brief ─► specialist ─► report + evidenc
 | Quality and release | qa-tester, localization-editor, release-manager, steam-marketing-manager |
 | Video | video-producer, short-form-writer, capture-director, motion-designer, video-editor |
 | Audience | social-media-manager, community-manager, market-analyst, growth-analyst |
-| Web | web-designer, web-engineer, devops-engineer, seo-specialist, content-strategist |
 | Tools | tools-engineer, tech-scout |
 
 You can call one directly: *"use pocket-studio:game-designer to review my economy table"*.
@@ -86,6 +86,7 @@ New projects use Unity's own packages plus MCP for Unity. VContainer, Zenject, U
 ### Optional tools
 
 Nothing here is required. A role uses one when it is connected and otherwise takes a free route or tells you what it can't do.
+**How good your game looks depends mostly on these**: the [optional tools guide](https://github.com/wazzapsenk/pocket-studio/blob/main/docs/OPTIONAL_TOOLS.md) says which to add first and how.
 
 | Tool | Adds |
 |:--|:--|
@@ -103,9 +104,15 @@ The setup and new-project steps are written for Windows. Roles, pipelines and th
 
 ## Examples
 
-- [`examples/lantern-post`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/lantern-post): the paper trail of one small game, from a one-line idea to a design, a brief, a report and a status board.
+- [`examples/light-shy`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/light-shy): **real output**. Two short messages became three researched directions and a full design.
+- [`examples/lantern-post`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/lantern-post): made-up samples of a brief, a report and a status board.
 - [`examples/custom-role`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/custom-role): add your own specialist.
 - [`examples/custom-pipeline`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/custom-pipeline): add your own workflow.
+
+## What it costs
+
+The plugin is free and uses your Claude plan. The Light Shy example took about 7 minutes and 2.90 USD at API prices. [Usage and cost](https://github.com/wazzapsenk/pocket-studio/blob/main/docs/USAGE_AND_COST.md) has the
+measurements and ways to spend less.
 
 ## Your data
 

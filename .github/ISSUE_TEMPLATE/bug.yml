@@ -1,0 +1,27 @@
+name: Something broke
+description: An install, a role, a hook or a command did not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you type, and what happened?
+      description: Copy the message if there is one. Remove private paths, names and keys.
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations: {required: true}
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where?
+      options: [Installing the plugin, Checking the computer (setup), New Unity project, A role or the producer, Status board or jobs, Safety questions (hooks), Something else]
+    validations: {required: true}
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "Windows 11, Claude Code 2.x, Pocket Studio 0.2.0, Unity 6000.x"
+    validations: {required: true}
