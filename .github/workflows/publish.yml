@@ -1,0 +1,21 @@
+# Publishes to PyPI when a GitHub release is published. Uses PyPI trusted publishing: no token is stored anywhere.
+name: publish
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: The release tag must match the plugin version
+        run: test "$GITHUB_REF_NAME" = "v$(python3 -c 'import json;print(json.load(open("plugins/pocket-studio/.claude-plugin/plugin.json"))["version"])')"
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1

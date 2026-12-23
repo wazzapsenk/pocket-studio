@@ -4,5 +4,14 @@
   "description": "A whole game studio inside Claude Code: producer skill, studio protocol, 33 role subagents (game, art, video, web, SEO, tools, marketing), safety-gate hook and the studio CLI.",
   "author": {
     "name": "Pocket Studio contributors"
-  }
+  },
+  "homepage": "https://github.com/wazzapsenk/pocket-studio",
+  "repository": "https://github.com/wazzapsenk/pocket-studio",
+  "license": "MIT",
+  "keywords": [
+    "unity",
+    "gamedev",
+    "agents",
+    "game-design"
+  ]
 }

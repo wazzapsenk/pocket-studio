@@ -5,16 +5,16 @@ specialist out of 33, checks the evidence, and shows you where the game stands.
 
 | | |
 |:--:|:--:|
-| ![Running back to a stilt house between two giant waves](media/run-home.gif) | ![A giant wave crashing in front of the porch](media/wave-hits.gif) |
-| First-person chase: the run home ([video](media/run-home.mp4)) | The wave arrives ([video](media/wave-hits.mp4)) |
-| ![Throwing a rope hook at driftwood](media/hook.gif) | ![A ghost in a top hat climbing into a bathtub](media/ghost-in-tub.gif) |
-| Rope and hook mechanic ([video](media/hook.mp4)) | A ghost falls for the bathtub trap ([video](media/ghost-in-tub.mp4)) |
-| ![The sea pulling back and rising into a wave](media/tide.gif) | ![Night turning into dawn at the house](media/dawn.gif) |
-| Water, foam and sky shaders ([video](media/tide.mp4)) | Lighting from night to dawn ([video](media/dawn.mp4)) |
+| ![Running back to a stilt house between two giant waves](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/run-home.gif) | ![A giant wave crashing in front of the porch](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/wave-hits.gif) |
+| First-person chase: the run home ([video](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/run-home.mp4)) | The wave arrives ([video](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/wave-hits.mp4)) |
+| ![Throwing a rope hook at driftwood](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/hook.gif) | ![A ghost in a top hat climbing into a bathtub](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/ghost-in-tub.gif) |
+| Rope and hook mechanic ([video](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/hook.mp4)) | A ghost falls for the bathtub trap ([video](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/ghost-in-tub.mp4)) |
+| ![The sea pulling back and rising into a wave](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/tide.gif) | ![Night turning into dawn at the house](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/dawn.gif) |
+| Water, foam and sky shaders ([video](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/tide.mp4)) | Lighting from night to dawn ([video](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/dawn.mp4)) |
 
 <p align="center">
-<img src="media/puzzle-kitchen.jpg" width="270" alt="Kitchen level of a mobile tidy-up puzzle game">
-<img src="media/puzzle-greenhouse.jpg" width="270" alt="Greenhouse level of the same game">
+<img src="https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/puzzle-kitchen.jpg" width="270" alt="Kitchen level of a mobile tidy-up puzzle game">
+<img src="https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/puzzle-greenhouse.jpg" width="270" alt="Greenhouse level of the same game">
 <br>A mobile puzzle game
 </p>
 
@@ -29,6 +29,12 @@ You need [Claude Code](https://claude.com/claude-code), Python 3 and git. In Cla
 ```
 /plugin marketplace add wazzapsenk/pocket-studio
 /plugin install pocket-studio@pocket-studio
+```
+
+Or from a terminal, with [uv](https://docs.astral.sh/uv/):
+
+```
+uvx --from git+https://github.com/wazzapsenk/pocket-studio pocket-studio install
 ```
 
 Restart Claude Code and just talk:
@@ -97,9 +103,9 @@ The setup and new-project steps are written for Windows. Roles, pipelines and th
 
 ## Examples
 
-- [`examples/lantern-post`](examples/lantern-post): the paper trail of one small game, from a one-line idea to a design, a brief, a report and a status board.
-- [`examples/custom-role`](examples/custom-role): add your own specialist.
-- [`examples/custom-pipeline`](examples/custom-pipeline): add your own workflow.
+- [`examples/lantern-post`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/lantern-post): the paper trail of one small game, from a one-line idea to a design, a brief, a report and a status board.
+- [`examples/custom-role`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/custom-role): add your own specialist.
+- [`examples/custom-pipeline`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/custom-pipeline): add your own workflow.
 
 ## Your data
 
@@ -111,9 +117,9 @@ Settings in `~/.pocket-studio/config.json`: `repos` (your game projects folder) 
 
 ## Contributing
 
-Pull requests are welcome, especially new roles, macOS and Linux support, and other engines. See [CONTRIBUTING.md](CONTRIBUTING.md). This is a spare-time project, so
+Pull requests are welcome, especially new roles, macOS and Linux support, and other engines. See [CONTRIBUTING.md](https://github.com/wazzapsenk/pocket-studio/blob/main/CONTRIBUTING.md). This is a spare-time project, so
 reviews can take a while.
 
 ## License
 
-[MIT](LICENSE) for the code and text. The game footage in `media/` belongs to its creator. Not affiliated with Anthropic or Unity.
+[MIT](https://github.com/wazzapsenk/pocket-studio/blob/main/LICENSE) for the code and text. The game footage in `media/` belongs to its creator. Not affiliated with Anthropic or Unity.
