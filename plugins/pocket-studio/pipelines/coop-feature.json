@@ -1,0 +1,14 @@
+{
+  "name": "coop-feature",
+  "description": "Multiplayer feature: spec -> architecture -> network + gameplay + UI -> host/client QA -> records",
+  "stages": [
+    {"id": "spec", "use": "spec"},
+    {"id": "spec-ok", "use": "owner-approval", "needs": ["spec"]},
+    {"id": "arch", "use": "arch-review", "needs": ["spec-ok"]},
+    {"id": "net", "use": "net-implement", "needs": ["arch"]},
+    {"id": "gameplay", "use": "unity-implement", "needs": ["net"]},
+    {"id": "ui", "use": "ui-implement", "needs": ["gameplay"]},
+    {"id": "qa", "use": "qa-verify", "needs": ["ui"], "does": "host + client + late join, side-by-side video"},
+    {"id": "records", "use": "records", "needs": ["qa"]}
+  ]
+}

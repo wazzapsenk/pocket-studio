@@ -1,0 +1,16 @@
+{
+  "description": "Reusable stages. A pipeline stage with \"use\": \"<name>\" starts from the stage here and overrides any field it sets.",
+  "stages": {
+    "spec": {"role": "game-designer", "does": "feature spec with data shapes, numbers, acceptance criteria", "outputs": []},
+    "arch-review": {"role": "unity-architect", "does": "where the feature plugs in, data/lifetime/save/network impact, risks"},
+    "owner-approval": {"role": "owner", "gate": "owner-approval", "does": "owner reviews the previous output and says go"},
+    "unity-implement": {"role": "unity-developer", "resource": "unity-editor", "does": "implement in the Editor, compile clean, evidence"},
+    "net-implement": {"role": "multiplayer-engineer", "resource": "unity-editor", "does": "network parts, host+client evidence"},
+    "ui-implement": {"role": "ui-ux-engineer", "resource": "unity-editor", "does": "UI as prefabs/SO, screenshots per resolution"},
+    "qa-verify": {"role": "qa-tester", "resource": "unity-editor", "does": "verify every acceptance item, PASS/FAIL with evidence"},
+    "fresh-critique": {"role": "creative-director", "does": "a new agent that did not make the work names at most three worst points from pictures; fixes are compared blind, two rounds at most (studio-protocol references/fresh-critique.md)"},
+    "records": {"role": "producer", "does": "update plan docs, notion-sync where the project has it, commit gate per project rules"},
+    "web-qa": {"role": "web-engineer", "does": "build passes, 375/768/1280/1920 screenshots, a11y and Lighthouse lab numbers"},
+    "seo-validate": {"role": "seo-specialist", "does": "re-run the audit checks against the changed pages, before/after"}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "feature",
+  "description": "Game feature: request -> spec -> architecture check -> implementation -> QA -> records",
+  "stages": [
+    {"id": "spec", "use": "spec"},
+    {"id": "spec-ok", "use": "owner-approval", "needs": ["spec"]},
+    {"id": "arch", "use": "arch-review", "needs": ["spec-ok"]},
+    {"id": "build", "use": "unity-implement", "needs": ["arch"]},
+    {"id": "qa", "use": "qa-verify", "needs": ["build"]},
+    {"id": "records", "use": "records", "needs": ["qa"]}
+  ]
+}

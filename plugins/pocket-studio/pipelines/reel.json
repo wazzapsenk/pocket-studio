@@ -1,0 +1,13 @@
+{
+  "name": "reel",
+  "description": "Short vertical video: script -> capture -> edit -> post draft",
+  "stages": [
+    {"id": "script", "role": "short-form-writer", "does": "3 hooks, beat script, shot needs"},
+    {"id": "script-ok", "use": "owner-approval", "needs": ["script"]},
+    {"id": "capture", "role": "capture-director", "resource": "unity-editor", "needs": ["script-ok"]},
+    {"id": "edit", "role": "video-editor", "resource": "premiere", "needs": ["capture"], "does": "9:16 cut, captions, cover.png"},
+    {"id": "critique", "use": "fresh-critique", "role": "video-producer", "needs": ["edit"]},
+    {"id": "post", "role": "social-media-manager", "needs": ["critique"], "does": "platform captions and timing draft"},
+    {"id": "publish-ok", "use": "owner-approval", "needs": ["post"], "does": "owner posts manually"}
+  ]
+}

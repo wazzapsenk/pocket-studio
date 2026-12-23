@@ -1,0 +1,13 @@
+{
+  "name": "release",
+  "description": "Milestone -> regression -> perf -> build + dry run -> store/notes/localization -> human approval -> announcements",
+  "stages": [
+    {"id": "regression", "use": "qa-verify", "does": "release checklist regression"},
+    {"id": "perf", "role": "performance-engineer", "resource": "unity-editor", "needs": ["regression"], "does": "budget check on a target-hardware build"},
+    {"id": "build", "role": "release-manager", "needs": ["perf"], "does": "build, version, dry-run upload plan"},
+    {"id": "store", "role": "steam-marketing-manager", "needs": ["regression"], "does": "store/event drafts"},
+    {"id": "l10n", "role": "localization-editor", "needs": ["store"], "does": "patch notes + store text in all languages"},
+    {"id": "ship-ok", "use": "owner-approval", "needs": ["build", "l10n"], "does": "owner uploads, sets live, publishes"},
+    {"id": "announce", "role": "community-manager", "needs": ["ship-ok"], "does": "announcement and reply drafts"}
+  ]
+}

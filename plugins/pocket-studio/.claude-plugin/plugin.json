@@ -1,0 +1,8 @@
+{
+  "name": "pocket-studio",
+  "version": "0.1.0",
+  "description": "A whole game studio inside Claude Code: producer skill, studio protocol, 33 role subagents (game, art, video, web, SEO, tools, marketing), safety-gate hook and the studio CLI.",
+  "author": {
+    "name": "Pocket Studio contributors"
+  }
+}

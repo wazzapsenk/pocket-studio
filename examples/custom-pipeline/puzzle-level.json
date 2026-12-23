@@ -1,0 +1,11 @@
+{
+  "name": "puzzle-level",
+  "description": "One puzzle level: design -> your yes -> build -> QA -> records",
+  "stages": [
+    {"id": "design", "use": "spec", "does": "Design the level: the one idea it teaches, a grid sketch, the intended solution and the unintended ones checked"},
+    {"id": "design-ok", "use": "owner-approval", "needs": ["design"]},
+    {"id": "build", "use": "unity-implement", "needs": ["design-ok"]},
+    {"id": "qa", "use": "qa-verify", "needs": ["build"], "does": "Play the level with the intended solution, then try every unintended one listed in the spec"},
+    {"id": "records", "use": "records", "needs": ["qa"]}
+  ]
+}

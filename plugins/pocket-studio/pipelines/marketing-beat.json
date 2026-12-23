@@ -1,0 +1,13 @@
+{
+  "name": "marketing-beat",
+  "description": "Update or campaign goal -> audience data -> creative -> platform drafts -> approval -> analytics read-out",
+  "stages": [
+    {"id": "data", "role": "growth-analyst", "does": "what performed before, audience numbers"},
+    {"id": "creative", "role": "creative-director", "needs": ["data"], "does": "campaign idea and look"},
+    {"id": "steam", "role": "steam-marketing-manager", "needs": ["creative"], "does": "store/event post drafts"},
+    {"id": "social", "role": "social-media-manager", "needs": ["creative"], "does": "platform plan and captions"},
+    {"id": "community", "role": "community-manager", "needs": ["creative"], "does": "Discord/Steam community drafts"},
+    {"id": "approve", "use": "owner-approval", "needs": ["steam", "social", "community"], "does": "owner approves and publishes"},
+    {"id": "readout", "role": "growth-analyst", "needs": ["approve"], "does": "results after the measurement window"}
+  ]
+}

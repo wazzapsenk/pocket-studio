@@ -1,0 +1,12 @@
+{
+  "name": "tooling",
+  "description": "Recurring problem -> existing-tool check -> spec -> build with tests -> real-project trial -> records",
+  "stages": [
+    {"id": "scout", "role": "tech-scout", "does": "do existing tools already solve it? overlap with tools the studio already uses?"},
+    {"id": "spec", "role": "tools-engineer", "needs": ["scout"], "does": "size decision (script/skill/tool/MCP) + spec"},
+    {"id": "spec-ok", "use": "owner-approval", "needs": ["spec"]},
+    {"id": "build", "role": "tools-engineer", "needs": ["spec-ok"], "does": "implementation + tests + README"},
+    {"id": "trial", "role": "qa-tester", "needs": ["build"], "does": "run it on a real project, report"},
+    {"id": "records", "use": "records", "needs": ["trial"]}
+  ]
+}

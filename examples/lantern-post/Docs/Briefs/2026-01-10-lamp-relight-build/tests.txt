@@ -1,0 +1,6 @@
+(sample output)
+LampPostTests.HoldLongEnough_Lights    Passed
+LampPostTests.ReleasedEarly_StaysDark  Passed
+LampPostTests.BurnTime_TurnsOff        Passed
+LampPostTests.Values_ComeFromConfig    Passed
+Total: 4  Passed: 4  Failed: 0

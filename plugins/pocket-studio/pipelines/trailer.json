@@ -1,0 +1,17 @@
+{
+  "name": "trailer",
+  "description": "Marketing objective -> plan -> capture -> graphics/audio -> edit preview -> review -> final render -> post drafts",
+  "stages": [
+    {"id": "refs", "role": "market-analyst", "does": "reference trailers and competitor positioning"},
+    {"id": "plan", "role": "video-producer", "needs": ["refs"], "does": "structure, shot list, script, delivery specs"},
+    {"id": "plan-ok", "use": "owner-approval", "needs": ["plan"]},
+    {"id": "capture", "role": "capture-director", "resource": "unity-editor", "needs": ["plan-ok"], "does": "takes + take_manifest.csv + selects.md"},
+    {"id": "graphics", "role": "motion-designer", "resource": "after-effects", "needs": ["plan-ok"], "does": "titles, end card, caption template"},
+    {"id": "audio", "role": "audio-designer", "needs": ["plan-ok"], "does": "music cue sheet, SFX stems, loudness target"},
+    {"id": "edit", "role": "video-editor", "resource": "premiere", "needs": ["capture", "graphics", "audio"], "does": "low-res preview cut"},
+    {"id": "review", "role": "video-producer", "needs": ["edit"], "does": "review preview vs plan and house style"},
+    {"id": "preview-ok", "use": "owner-approval", "needs": ["review"]},
+    {"id": "final", "role": "video-editor", "resource": "premiere", "needs": ["preview-ok"], "does": "final renders per platform, ffprobe + loudness verified"},
+    {"id": "posts", "role": "steam-marketing-manager", "needs": ["final"], "does": "store trailer order + announcement drafts (with social-media-manager)"}
+  ]
+}

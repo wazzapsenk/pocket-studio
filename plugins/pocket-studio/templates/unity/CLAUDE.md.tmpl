@@ -1,0 +1,20 @@
+# {title} (`Project_{codename}`) — working rules
+
+Unity project created by `studio new-project`. The studio card
+`~/.pocket-studio/knowledge/projects/{card}.md` holds the project summary, sources of truth and roles;
+this file wins over it.
+
+## Stack
+- Unity 6, {pipeline}, platforms: {platforms}, multiplayer: {multiplayer}, camera: {camera}.
+- DI: {di}. Composition root in `Assets/_Game/_Levels/Bootstrap.unity` (`Game.Core`); it
+  loads `MainMenu`. `TestLevel` is the walkable test scene
+  (`DebugFlyCamera`: right mouse to look, WASD, Q/E, Shift).
+- Extra packages: {extras}.
+- Input System only, TextMeshPro, IL2CPP, Linear, Windows DX11 only.
+
+## Rules
+- Game code and assets live under `Assets/_Game/`; namespaces `Game.<Feature>`, asmdefs
+  `{codename}.<Part>` (Core, Gameplay, UI, Editor, Tests). Don't edit third-party packs; make prefab variants
+  under `_Game` instead.
+- Change project settings through Unity's API (or the Editor), never by hand-editing `.asset` YAML.
+- Plan first for new systems, scenes or packages; ask open design questions instead of guessing.

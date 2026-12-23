@@ -1,0 +1,13 @@
+{
+  "name": "blender-asset",
+  "description": "Batch tracker of the assets skill (`pocket-studio:assets`): asset requirements -> style check -> Blender build -> QA gate -> export -> Unity import -> verify",
+  "stages": [
+    {"id": "direction", "role": "creative-director", "does": "style references and rules for this asset"},
+    {"id": "budget", "role": "technical-artist", "does": "tris/material/texture/bone budget and import rules"},
+    {"id": "model", "role": "blender-environment-artist", "resource": "blender", "needs": ["direction", "budget"], "does": "model, UV, materials, blender-asset-qa sheet, export + manifest (swap role to blender-character-artist for characters)"},
+    {"id": "critique", "use": "fresh-critique", "needs": ["model"]},
+    {"id": "import", "use": "unity-implement", "needs": ["critique"], "does": "prefab variant, materials, colliders, catalog entry"},
+    {"id": "qa", "use": "qa-verify", "needs": ["import"], "does": "in-game look at gameplay distance, perf budget, screenshots"},
+    {"id": "records", "use": "records", "needs": ["qa"]}
+  ]
+}

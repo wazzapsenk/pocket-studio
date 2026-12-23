@@ -1,0 +1,12 @@
+{
+  "name": "seo",
+  "description": "Discovery -> technical audit -> intent research -> prioritized plan -> changes -> validation",
+  "stages": [
+    {"id": "audit", "role": "seo-specialist", "does": "technical audit with evidence and prioritized fixes"},
+    {"id": "intent", "role": "content-strategist", "needs": ["audit"], "does": "audience/intent per page, content gaps (qualitative unless a data source exists)"},
+    {"id": "plan-ok", "use": "owner-approval", "needs": ["intent"], "does": "owner picks which fixes to do"},
+    {"id": "fix", "role": "web-engineer", "needs": ["plan-ok"], "does": "implement chosen fixes"},
+    {"id": "validate", "use": "seo-validate", "needs": ["fix"]},
+    {"id": "deploy-prep", "role": "devops-engineer", "needs": ["validate"], "does": "deploy steps, backup, rollback"}
+  ]
+}

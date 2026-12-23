@@ -1,0 +1,128 @@
+{
+ "success": true,
+ "command": "templates",
+ "data": [
+  {
+   "name": "com.unity.template.universal-2d",
+   "displayName": "Universal 2D",
+   "type": "CORE",
+   "version": "7.0.0"
+  },
+  {
+   "name": "com.unity.template.urp-blank",
+   "displayName": "Universal 3D",
+   "type": "CORE",
+   "version": "17.2.1"
+  },
+  {
+   "name": "com.unity.template.get-started",
+   "displayName": "Get Started With Unity",
+   "type": "LEARNING",
+   "version": "4.0.1"
+  },
+  {
+   "name": "com.unity.template.essentials-pathway",
+   "displayName": "Essentials Pathway",
+   "type": "LEARNING",
+   "version": "3.0.1"
+  },
+  {
+   "name": "com.unity.template.hdrp-blank",
+   "displayName": "High Definition 3D",
+   "type": "CORE",
+   "version": "17.2.5"
+  },
+  {
+   "name": "com.unity.template.urp-sample",
+   "displayName": "Universal 3D sample",
+   "type": "SAMPLE",
+   "version": "17.3.2"
+  },
+  {
+   "name": "com.unity.template.hd",
+   "displayName": "High Definition 3D sample",
+   "type": "SAMPLE",
+   "version": "16.2.3"
+  },
+  {
+   "name": "com.unity.template.industry-fundamentals",
+   "displayName": "Industry Fundamentals",
+   "type": "LEARNING",
+   "version": "1.0.4"
+  },
+  {
+   "name": "com.unity.template.mixed-reality",
+   "displayName": "Mixed Reality (MR)",
+   "type": "CORE",
+   "version": "3.0.0"
+  },
+  {
+   "name": "com.unity.template.mr-multiplayer",
+   "displayName": "MR Multiplayer Tabletop Template",
+   "type": "SAMPLE",
+   "version": "2.0.0"
+  },
+  {
+   "name": "com.unity.template.vr-multiplayer",
+   "displayName": "VR Multiplayer",
+   "type": "SAMPLE",
+   "version": "3.0.0"
+  },
+  {
+   "name": "com.unity.template.vr",
+   "displayName": "VR",
+   "type": "CORE",
+   "version": "10.0.0"
+  },
+  {
+   "name": "com.unity.template.ar-mobile",
+   "displayName": "AR Mobile",
+   "type": "CORE",
+   "version": "2.1.3"
+  },
+  {
+   "name": "com.unity.template.multiplayer-fps",
+   "displayName": "Multiplayer FPS",
+   "type": "SAMPLE",
+   "version": "1.0.9"
+  },
+  {
+   "name": "com.unity.template.multiplayer-third-person-gameplay",
+   "displayName": "Multiplayer Third Person Gameplay",
+   "type": "SAMPLE",
+   "version": "1.0.9"
+  },
+  {
+   "name": "com.unity.template.building-blocks-2d-platformer",
+   "displayName": "Building Blocks 2D Platformer",
+   "type": "SAMPLE",
+   "version": "1.0.2"
+  },
+  {
+   "name": "com.unity.template.fps",
+   "displayName": "FPS Microgame",
+   "type": "LEARNING",
+   "version": "5.1.6"
+  },
+  {
+   "name": "com.unity.template.3d",
+   "displayName": "3D (Built-In Render Pipeline)",
+   "type": "CORE",
+   "version": "9.1.0"
+  },
+  {
+   "name": "com.unity.template.2d",
+   "displayName": "2D (Built-In Render Pipeline)",
+   "type": "CORE",
+   "version": "11.0.0"
+  },
+  {
+   "name": "project_3d_template",
+   "displayName": "Project_3D_Template",
+   "type": "CUSTOM",
+   "version": "1.0.0"
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}

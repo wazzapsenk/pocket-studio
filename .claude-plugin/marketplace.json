@@ -1,0 +1,23 @@
+{
+  "name": "pocket-studio",
+  "description": "Pocket Studio: a whole game studio inside Claude Code",
+  "owner": {
+    "name": "Pocket Studio contributors"
+  },
+  "plugins": [
+    {
+      "name": "pocket-studio",
+      "source": "./plugins/pocket-studio",
+      "description": "33 game-studio roles, a producer, pipelines, safety gates and a status board"
+    },
+    {
+      "name": "spritecast",
+      "source": {
+        "source": "github",
+        "repo": "Sunghwan0112/spritecast",
+        "sha": "2d7e2331598cb132c2206fc2850c4c649a2fc210"
+      },
+      "description": "Optional, third-party (MIT): game sprites at the game's exact camera angle. Run through pocket-studio:sprites"
+    }
+  ]
+}

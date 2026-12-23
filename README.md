@@ -1,0 +1,119 @@
+# Pocket Studio
+
+**A whole game studio inside Claude Code.** Write your game idea in one sentence. A producer turns it into a plan, hands each piece to the right
+specialist out of 33, checks the evidence, and shows you where the game stands.
+
+| | |
+|:--:|:--:|
+| ![Running back to a stilt house between two giant waves](media/run-home.gif) | ![A giant wave crashing in front of the porch](media/wave-hits.gif) |
+| First-person chase: the run home ([video](media/run-home.mp4)) | The wave arrives ([video](media/wave-hits.mp4)) |
+| ![Throwing a rope hook at driftwood](media/hook.gif) | ![A ghost in a top hat climbing into a bathtub](media/ghost-in-tub.gif) |
+| Rope and hook mechanic ([video](media/hook.mp4)) | A ghost falls for the bathtub trap ([video](media/ghost-in-tub.mp4)) |
+| ![The sea pulling back and rising into a wave](media/tide.gif) | ![Night turning into dawn at the house](media/dawn.gif) |
+| Water, foam and sky shaders ([video](media/tide.mp4)) | Lighting from night to dawn ([video](media/dawn.mp4)) |
+
+<p align="center">
+<img src="media/puzzle-kitchen.jpg" width="270" alt="Kitchen level of a mobile tidy-up puzzle game">
+<img src="media/puzzle-greenhouse.jpg" width="270" alt="Greenhouse level of the same game">
+<br>A mobile puzzle game
+</p>
+
+The clips and screenshots come from two real Unity games in development, made with the private studio this project was extracted from. That setup had more of the
+[optional tools](#optional-tools) connected, so your results will depend on what you connect. In the maintainer's experience a playable prototype takes about a day
+and a small complete game about three; your scope decides yours.
+
+## Quick start
+
+You need [Claude Code](https://claude.com/claude-code), Python 3 and git. In Claude Code:
+
+```
+/plugin marketplace add wazzapsenk/pocket-studio
+/plugin install pocket-studio@pocket-studio
+```
+
+Restart Claude Code and just talk:
+
+> I have a game idea: you are a lighthouse keeper, and the light is running away.
+
+The studio answers in your language, asks one question at a time and recommends an answer. You don't type commands. Say **"where are we?"** to see the status
+board and **"what next?"** to continue. When it is time to build, it checks your computer and offers to install what is missing (Unity 6, uv, Git LFS).
+
+## How it works
+
+```
+your idea ─► producer ─► brief ─► specialist ─► report + evidence ─► check ─► you decide ─► next step
+```
+
+- **Producer**: splits requests into briefs, picks the role, reviews every report against its acceptance list.
+- **33 roles**: each is a Claude Code subagent with its own craft rules, tools and limits.
+- **Evidence, not claims**: "done" needs a screenshot, video, test run or log. Reports separate `VERIFIED` from `INFERRED`.
+- **Fresh critique**: work people will look at is reviewed by a role that did not make it.
+- **Safety hook**: asks before a push, a Steam release, a live social post or a paid generation, and stops specialists from writing git history.
+  In Claude Code's auto and bypass modes the "ask" gates pass silently; only the hard blocks still apply.
+- **Status board**: `Docs/STATUS.md` becomes a one-page HTML board with progress and previews.
+- **Resumable jobs**: ten pipelines (feature, co-op feature, Blender asset, trailer, reel, release, marketing beat, SEO, website, tooling) survive a closed session.
+
+### Roles
+
+| Area | Roles |
+|:--|:--|
+| Direction | creative-director, game-designer, game-writer |
+| Unity | unity-architect, unity-developer, multiplayer-engineer, ui-ux-engineer, performance-engineer |
+| Art and sound | 2d-artist, technical-artist, blender-environment-artist, blender-character-artist, audio-designer |
+| Quality and release | qa-tester, localization-editor, release-manager, steam-marketing-manager |
+| Video | video-producer, short-form-writer, capture-director, motion-designer, video-editor |
+| Audience | social-media-manager, community-manager, market-analyst, growth-analyst |
+| Web | web-designer, web-engineer, devops-engineer, seo-specialist, content-strategist |
+| Tools | tools-engineer, tech-scout |
+
+You can call one directly: *"use pocket-studio:game-designer to review my economy table"*.
+
+## Requirements
+
+| Needed for | What |
+|:--|:--|
+| Everything | Claude Code, Python 3 (standard library only, no pip packages), git |
+| Building games | Unity 6 and [MCP for Unity](https://github.com/CoplayDev/unity-mcp) (free; added to new projects for you, runs through `uv`) |
+
+New projects use Unity's own packages plus MCP for Unity. VContainer, Zenject, UniTask, R3, Steamworks.NET, FishNet, DOTween Pro and Odin are added only if you ask.
+
+### Optional tools
+
+Nothing here is required. A role uses one when it is connected and otherwise takes a free route or tells you what it can't do.
+
+| Tool | Adds |
+|:--|:--|
+| [Game UI Database](https://opengame.io/gui) by OpenGame | searchable UI reference for menus, HUDs and inventories. Its MCP comes with the plugin: free, no key. The screens are AI-made concepts inspired by released games, for reference only |
+| Blender | 3D models, rigging, animation |
+| Codex CLI | concept drawings, a second look at videos |
+| Tripo, ElevenLabs, Picsart | paid generation of 3D, voice and images; always asks before spending |
+| [SpriteCast](https://github.com/Sunghwan0112/spritecast) | sprites at your game's camera angle (third-party, MIT) |
+| After Effects, Premiere Pro, ffmpeg | motion graphics and editing |
+| Notion | keeping plans in sync |
+
+### Platform
+
+The setup and new-project steps are written for Windows. Roles, pipelines and the board are plain text and Python, but macOS and Linux are untested. Help is welcome.
+
+## Examples
+
+- [`examples/lantern-post`](examples/lantern-post): the paper trail of one small game, from a one-line idea to a design, a brief, a report and a status board.
+- [`examples/custom-role`](examples/custom-role): add your own specialist.
+- [`examples/custom-pipeline`](examples/custom-pipeline): add your own workflow.
+
+## Your data
+
+Project cards, the registry and settings stay on your computer in `~/.pocket-studio/` (change it with `POCKET_STUDIO_HOME`). This project runs no server and has no telemetry.
+Prompts go to Claude as in any Claude Code session, and connected tools receive what you send them.
+That includes the bundled Game UI Database, which gets the search words when a role looks for UI references; turn it off under `/mcp`.
+
+Settings in `~/.pocket-studio/config.json`: `repos` (your game projects folder) and `asset_packs` (a folder of packs you own).
+
+## Contributing
+
+Pull requests are welcome, especially new roles, macOS and Linux support, and other engines. See [CONTRIBUTING.md](CONTRIBUTING.md). This is a spare-time project, so
+reviews can take a while.
+
+## License
+
+[MIT](LICENSE) for the code and text. The game footage in `media/` belongs to its creator. Not affiliated with Anthropic or Unity.

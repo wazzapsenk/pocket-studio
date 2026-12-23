@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Pocket Studio CLI (plugin bin/ is on the Bash tool's PATH while the plugin is enabled).
+# Runs a real Python (not the Microsoft Store stub); with none, installs Python 3.13 once via winget.
+export PYTHONIOENCODING=utf-8
+
+pick() {  # PATH is not refreshed after a winget install: py.exe (C:\Windows) or the per-user path still work
+  py -3 -c "import sys" >/dev/null 2>&1 && { PY=(py -3); return; }
+  python -c "import sys" >/dev/null 2>&1 && { PY=(python); return; }
+  local p
+  p="$(cygpath -u "${LOCALAPPDATA:-}" 2>/dev/null)/Programs/Python/Python313/python.exe"
+  "$p" -c "import sys" >/dev/null 2>&1 && { PY=("$p"); return; }
+  return 1
+}
+
+if ! pick; then
+  winget install -e --id Python.Python.3.13 --silent --custom PrependPath=1 \
+    --accept-package-agreements --accept-source-agreements >/dev/null 2>&1
+  pick || { echo "Python could not be installed. Install Python 3 from python.org/downloads and try again."; exit 1; }
+fi
+exec "${PY[@]}" "$(dirname "$0")/../scripts/studio.py" "$@"
