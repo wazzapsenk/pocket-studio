@@ -12,8 +12,10 @@ amount; the work counts toward your plan's limits.
 | One-line idea to three researched directions | 2 min 40 s | 1.70 USD |
 | Picked direction to a full design document | 4 min 10 s | 1.20 USD |
 | New Unity 6 project: packages, settings, three scenes, first commit | 5 min | none, it is a script |
+| First playable of [Light Shy](../examples/light-shy): one night, eight ships, tests, a separate tester | 31 min | 6.44 USD |
+| Painted look: about 20 drawings, 2D light, animation, two critiques | 51 min | 9.69 USD |
 
-Your numbers will differ. We have not measured a whole game yet. Building, testing and art will cost far more than these steps, so watch your usage during the first days.
+Your numbers will differ. Light Shy is one level. We have not measured a finished game, so watch your usage during the first days.
 
 ## What it adds to every session
 

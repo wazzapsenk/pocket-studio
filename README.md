@@ -3,6 +3,13 @@
 **A whole game studio inside Claude Code.** Write your game idea in one sentence. A producer turns it into a plan, hands each piece to the right
 specialist out of 28, checks the evidence, and shows you where the game stands.
 
+[![Light Shy: a beam sweeps over a game made of circles and turns it into a painted one](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/light-shy.gif)](https://github.com/wazzapsenk/pocket-studio/releases/download/v0.2.1/light-shy-pocket-studio.mp4)
+
+**[Light Shy](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/light-shy) started as one sentence:** *"You are a lighthouse keeper, and the light is running away."* About 100 minutes of studio time later it looked like this.
+[Watch the video](https://github.com/wazzapsenk/pocket-studio/releases/download/v0.2.1/light-shy-pocket-studio.mp4) (40 s, no sound) or [download the Unity project](https://github.com/wazzapsenk/pocket-studio/releases/download/v0.2.1/light-shy-unity-project.zip) and play it.
+
+## More games
+
 | | |
 |:--:|:--:|
 | ![Running back to a stilt house between two giant waves](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/run-home.gif) | ![A giant wave crashing in front of the porch](https://raw.githubusercontent.com/wazzapsenk/pocket-studio/main/media/wave-hits.gif) |
@@ -18,7 +25,7 @@ specialist out of 28, checks the evidence, and shows you where the game stands.
 <br>A mobile puzzle game
 </p>
 
-The clips and screenshots come from two real Unity games in development, made with the private studio this project was extracted from. That setup had more of the
+These clips and screenshots come from two other Unity games, made with the private studio this project was extracted from. That setup had more of the
 [optional tools](#optional-tools) connected, so your results will depend on what you connect. In the maintainer's experience a playable prototype takes about a day
 and a small complete game about three; your scope decides yours.
 
@@ -104,14 +111,14 @@ The setup and new-project steps are written for Windows. Roles, pipelines and th
 
 ## Examples
 
-- [`examples/light-shy`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/light-shy): **real output**. Two short messages became three researched directions and a full design.
+- [`examples/light-shy`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/light-shy): **a real game**. The design, the tester's report, the code and the Unity project.
 - [`examples/lantern-post`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/lantern-post): made-up samples of a brief, a report and a status board.
 - [`examples/custom-role`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/custom-role): add your own specialist.
 - [`examples/custom-pipeline`](https://github.com/wazzapsenk/pocket-studio/tree/main/examples/custom-pipeline): add your own workflow.
 
 ## What it costs
 
-The plugin is free and uses your Claude plan. The Light Shy example took about 7 minutes and 2.90 USD at API prices. [Usage and cost](https://github.com/wazzapsenk/pocket-studio/blob/main/docs/USAGE_AND_COST.md) has the
+The plugin is free and uses your Claude plan. Light Shy, from the sentence to the painted version, took about 100 minutes and 21 USD at API prices. [Usage and cost](https://github.com/wazzapsenk/pocket-studio/blob/main/docs/USAGE_AND_COST.md) has the
 measurements and ways to spend less.
 
 ## Your data
