@@ -30,6 +30,11 @@ The stores work differently. Never carry a limit, a field or a ranking belief fr
 4. The owner's own numbers, if any (Play Console, App Store Connect, Steamworks). Without them, say "no conversion
    data" and don't guess a rate.
 
+5. **The name.** Search the store for the game's exact name, and for 5-8 phrases players would type. Note the position and
+   the date (results vary by person, so it is a rough reading). Another game with the same or a very similar name goes to the
+   top of the report: it takes the searches and can break store rules. Renaming is the owner's decision, cheapest before
+   there are many players, and needs a trademark check first.
+
 Label each finding **seen**, **inferred** or **suggestion**. A page being big does not prove its images caused it.
 
 ## 2. Find the weak step

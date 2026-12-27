@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- **Store pages**: the audit now checks first whether another game already uses the same name, and where the game shows up in store search.
+
 ## 0.3.0
 
 - **Store pages for mobile too**: the new `store-page` skill writes and audits Google Play and App Store pages, and audits Steam pages: text, search words, icon, screenshots, A/B tests and rating prompts. The `steam-marketing-manager` role runs it. Drafts only; you publish.
