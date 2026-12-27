@@ -22,7 +22,7 @@
 | Level / stage spec, playtest analysis and tuning | game-designer (modes in `references/design-modes.md`) | builders: unity-developer, blender-environment-artist, technical-artist, 2d-artist, ui-ux-engineer; qa-tester measures |
 | Test runs, play tests, bug reports, verification | qa-tester | QA reports bugs, does not fix |
 | Builds, depots, branches, Steamworks technical, achievements, patch notes | release-manager | |
-| Store page conversion, tags, capsules, festivals, wishlists | steam-marketing-manager | |
+| Store page conversion on Steam, Google Play and the App Store; tags, capsules, festivals, wishlists | steam-marketing-manager | |
 | Video plan, structure, shot list, review | video-producer | |
 | Short-form concepts, hooks, scripts | short-form-writer | |
 | Gameplay recording (takes, capture setups, manifests) | capture-director | |

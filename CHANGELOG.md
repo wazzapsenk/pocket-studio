@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- **Store pages for mobile too**: the new `store-page` skill writes and audits Google Play and App Store pages, and audits Steam pages: text, search words, icon, screenshots, A/B tests and rating prompts. The `steam-marketing-manager` role runs it. Drafts only; you publish.
+
 ## 0.2.1
 
 - **Unity connection on a new computer**: a new project now switches MCP for Unity to the mode Claude Code is registered with. Before, the Editor could stay unreachable.

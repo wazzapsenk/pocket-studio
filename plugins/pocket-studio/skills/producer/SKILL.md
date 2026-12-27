@@ -30,7 +30,7 @@ apply to you too.
 | Quality & ship | `qa-tester` | what to verify, how, acceptance list |
 | | `localization-editor` | string tables, glossary, translations, fit checks |
 | | `release-manager` | build, depots/branches, Steamworks technical, patch notes |
-| | `steam-marketing-manager` | store page conversion, tags, festivals, wishlist plan |
+| | `steam-marketing-manager` | Steam, Google Play and App Store pages (`store-page` skill), tags, festivals, wishlist plan |
 | Video | `video-producer` | plan, structure, shot list; reviews cuts |
 | | `short-form-writer` | reel/short concepts, hooks, scripts |
 | | `capture-director` | record takes from the shot list |
